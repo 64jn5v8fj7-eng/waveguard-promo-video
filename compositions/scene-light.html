@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root {
+      --pool: var(--wg-pool, #08a8ec);
+      --ink: var(--wg-ink, #052f64);
+      --white: var(--wg-white, #ffffff);
+      --yellow: var(--wg-yellow, #ffdf2f);
+      --display: var(--wg-display, "Outfit");
+      --body: var(--wg-body, "Nunito");
+      position: absolute; inset: 0; overflow: hidden; background: #b9f4ff;
+      font-family: var(--display), Arial, sans-serif;
+    }
+    .light-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 16% 12%, #ffffff 0 6%, rgba(255,255,255,.6) 22%, transparent 43%),
+        linear-gradient(180deg, #c7f7ff 0%, #86e7ff 26%, #24c2f3 58%, #058ee3 100%);
+    }
+    .light-sun { position: absolute; right: -110px; top: -150px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, #fffbe0 0 12%, rgba(255,247,167,.54) 38%, transparent 68%); }
+    .light-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .light-title { position: absolute; left: 108px; top: 102px; z-index: 12; color: var(--ink); font-weight: 900; letter-spacing: -3px; text-shadow: 0 3px 0 rgba(255,255,255,.55); }
+    #light-line1 { display: block; font-size: 104px; line-height: .96; white-space: nowrap; }
+    #light-line2 { display: block; font-size: 126px; line-height: .94; white-space: nowrap; margin-top: 4px; }
+    .light-product {
+      position: absolute; left: 88px; top: 426px; width: 904px; height: 604px; z-index: 4;
+      transform-origin: 50% 60%; filter: drop-shadow(0 40px 26px rgba(4,68,134,.28));
+    }
+    .light-bob { width: 100%; height: 100%; transform-origin: 50% 55%; }
+    .light-bob img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .light-ring {
+      position: absolute; left: 50%; top: 62.5%; width: 260px; height: 260px; margin: -130px 0 0 -130px;
+      border: 9px solid rgba(255,255,255,.88); border-radius: 50%; opacity: 0; z-index: 8;
+      box-shadow: 0 0 0 2px rgba(7,106,205,.16);
+    }
+    .light-ring-2 { width: 180px; height: 180px; margin: -90px 0 0 -90px; border-color: rgba(255,242,147,.92); }
+    .light-feather { position: absolute; left: 780px; top: -180px; width: 182px; height: 380px; z-index: 9; opacity: 0; filter: drop-shadow(0 18px 16px rgba(4,70,128,.2)); }
+    .light-feather svg { width: 100%; height: 100%; overflow: visible; }
+    .light-iris {
+      position: absolute; left: 489px; top: 750px; width: 104px; height: 104px; border-radius: 50%; z-index: 46; opacity: 0;
+      background: radial-gradient(circle, #ffffff 0 42%, #c9f7ff 65%, #50d1f8 100%);
+    }
+    .light-sunwash { position: absolute; inset: -80px; z-index: 44; background: radial-gradient(circle at 20% 12%, #ffffff 0 12%, rgba(255,255,255,.8) 36%, transparent 70%); opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="scene-light" data-width="1080" data-height="1080">
+    <div class="light-bg"></div>
+    <div class="light-sun"></div>
+    <svg class="light-wave" viewBox="0 0 1080 1080" aria-hidden="true">
+      <g id="light-wave-a">
+        <path d="M-180 870 C80 790 300 910 526 844 C752 780 916 890 1260 804 L1260 1120 L-180 1120 Z" fill="#0486df" opacity=".48"/>
+        <path d="M-140 952 C128 886 350 988 584 922 C810 856 980 956 1240 892 L1240 1120 L-140 1120 Z" fill="#f3feff" opacity=".32"/>
+      </g>
+      <g id="light-wave-b">
+        <path d="M-210 1026 C90 948 310 1046 540 984 C780 918 950 1010 1280 950 L1280 1140 L-210 1140 Z" fill="#0571d2" opacity=".5"/>
+      </g>
+    </svg>
+
+    <div class="light-title" id="light-title">
+      <span id="light-line1">Lightweight &amp;</span>
+      <span id="light-line2">comfortable.</span>
+    </div>
+
+    <div class="light-sunwash" id="light-sunwash"></div>
+
+    <div class="light-product" id="light-product">
+      <div class="light-bob" id="light-bob">
+        <img src="assets/product.svg" alt="WaveGuard band floating lightly above pool water" />
+        <div class="light-ring" id="light-ring-1"></div>
+        <div class="light-ring light-ring-2" id="light-ring-2"></div>
+      </div>
+    </div>
+
+    <div class="light-feather" id="light-feather">
+      <svg viewBox="0 0 240 500" aria-hidden="true">
+        <path d="M122 18 C184 112 212 224 182 330 C159 412 123 472 122 480 C121 472 84 412 62 330 C30 222 58 112 122 18 Z" fill="rgba(255,255,255,.76)" stroke="#0a5cae" stroke-width="6"/>
+        <path d="M122 28 C136 170 130 320 122 472" fill="none" stroke="#0a5cae" stroke-width="6" stroke-linecap="round"/>
+        <path d="M119 118 C92 144 78 182 76 222 M125 150 C152 176 172 210 178 252 M118 220 C98 248 88 278 86 312 M127 246 C151 272 164 298 168 330 M118 326 C104 348 98 368 98 390 M127 350 C141 368 148 386 150 406" fill="none" stroke="#3b91d3" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      </svg>
+    </div>
+
+    <div class="light-iris" id="light-iris"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#light-wave-a", { x: -50 }, { x: 50, duration: 5.6, ease: "none" }, 0);
+    tl.fromTo("#light-wave-b", { x: 50 }, { x: -50, duration: 5.6, ease: "none" }, 0);
+    tl.fromTo("#light-sunwash", { opacity: 0.94 }, { opacity: 0, duration: 0.55, ease: "power2.out" }, 0);
+    tl.fromTo("#light-product", { y: 46, rotation: -8, scale: 0.98 }, { y: -18, rotation: 5, scale: 1, duration: 4.95, ease: "sine.inOut" }, 0.12);
+    tl.fromTo("#light-line1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.46, ease: "power4.out" }, 0.25);
+    tl.fromTo("#light-line2", { opacity: 0, scale: 0.9, transformOrigin: "0% 72%" }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.3)" }, 0.62);
+    tl.fromTo("#light-feather", { x: 0, y: 0, rotation: 18, opacity: 0 }, { x: -496, y: 612, rotation: -142, opacity: 1, duration: 4.5, ease: "sine.inOut" }, 0.16);
+    tl.to("#light-feather", { opacity: 0, duration: 0.35, ease: "power2.in" }, 4.45);
+    tl.fromTo("#light-ring-1", { scale: 0.3, opacity: 0.82 }, { scale: 2.35, opacity: 0, duration: 1.3, ease: "power2.out" }, 3.42);
+    tl.fromTo("#light-ring-2", { scale: 0.25, opacity: 0.8 }, { scale: 1.75, opacity: 0, duration: 1.05, ease: "power2.out" }, 3.54);
+    tl.to("#light-bob", { y: -34, duration: 0.2, ease: "power2.out" }, 3.54);
+    tl.to("#light-bob", { y: -10, duration: 0.62, ease: "elastic.out(1, 0.58)" }, 3.76);
+    tl.to("#light-title", { opacity: 0, y: -24, filter: "blur(9px)", duration: 0.28, ease: "power3.in" }, 5.05);
+    tl.to("#light-product", { scale: 1.045, y: 20, duration: 0.35, ease: "power2.in" }, 5.18);
+    tl.fromTo("#light-iris", { scale: 0.1, opacity: 0.96 }, { scale: 26, opacity: 1, duration: 0.45, ease: "power2.in" }, 5.16);
+    window.__timelines["scene-light"] = tl;
+  </script>
+</template>

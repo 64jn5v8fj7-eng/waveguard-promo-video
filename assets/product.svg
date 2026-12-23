@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="WaveGuard waterproof alert band with coral alarm module">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#032d70" stop-opacity=".42"/>
+      <stop offset=".55" stop-color="#032d70" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#032d70" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bandSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0752bc"/>
+      <stop offset=".55" stop-color="#063e9e"/>
+      <stop offset="1" stop-color="#052d78"/>
+    </linearGradient>
+    <linearGradient id="bandTop" x1=".15" y1="0" x2=".82" y2="1">
+      <stop offset="0" stop-color="#48c6ff"/>
+      <stop offset=".22" stop-color="#1599f6"/>
+      <stop offset=".66" stop-color="#0874e8"/>
+      <stop offset="1" stop-color="#0b58c8"/>
+    </linearGradient>
+    <linearGradient id="innerWall" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#0a54bd"/>
+      <stop offset="1" stop-color="#05286d"/>
+    </linearGradient>
+    <linearGradient id="moduleBody" x1=".15" y1="0" x2=".82" y2="1">
+      <stop offset="0" stop-color="#ff9568"/>
+      <stop offset=".28" stop-color="#ff6842"/>
+      <stop offset=".72" stop-color="#ff4c2c"/>
+      <stop offset="1" stop-color="#e9381d"/>
+    </linearGradient>
+    <linearGradient id="moduleSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5c38"/>
+      <stop offset="1" stop-color="#b82112"/>
+    </linearGradient>
+    <radialGradient id="speaker" cx="40%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#1c4a83"/>
+      <stop offset=".55" stop-color="#0c284f"/>
+      <stop offset="1" stop-color="#04142c"/>
+    </radialGradient>
+    <linearGradient id="led" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbd0"/>
+      <stop offset=".45" stop-color="#ffdf2f"/>
+      <stop offset="1" stop-color="#ff9800"/>
+    </linearGradient>
+    <pattern id="grilleDots" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="7.5" cy="7.5" r="3.15" fill="#315f95"/>
+    </pattern>
+    <clipPath id="grilleClip">
+      <circle cx="600" cy="500" r="65"/>
+    </clipPath>
+    <filter id="ledGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="600" cy="642" rx="430" ry="92" fill="url(#floorShadow)"/>
+
+  <!-- Rubber band: side depth, inner wall, top surface -->
+  <path d="M600 132 C880 132 1080 250 1080 408 C1080 556 860 644 600 644 C340 644 120 556 120 408 C120 250 320 132 600 132 Z" fill="url(#bandSide)" transform="translate(0 34)"/>
+  <path d="M600 132 C880 132 1080 250 1080 408 C1080 556 860 644 600 644 C340 644 120 556 120 408 C120 250 320 132 600 132 Z M600 224 C806 224 952 307 952 408 C952 500 800 562 600 562 C400 562 248 500 248 408 C248 307 394 224 600 224 Z" fill="url(#bandTop)" fill-rule="evenodd"/>
+
+  <!-- Back inner wall and lip -->
+  <path d="M600 224 C806 224 952 307 952 408 C952 500 800 562 600 562 C400 562 248 500 248 408 C248 307 394 224 600 224 Z" fill="none" stroke="#052f7d" stroke-width="26" opacity=".65"/>
+  <path d="M600 240 C790 240 926 318 926 408 C926 492 785 548 600 548 C415 548 274 492 274 408 C274 318 410 240 600 240 Z" fill="none" stroke="#75dcff" stroke-width="5" opacity=".38"/>
+
+  <!-- Top highlight and front sheen -->
+  <path d="M190 327 C295 220 447 170 600 170 C744 170 862 204 961 276" fill="none" stroke="#b7f1ff" stroke-width="10" stroke-linecap="round" opacity=".36"/>
+  <path d="M228 485 C348 566 475 598 600 598 C725 598 850 567 973 488" fill="none" stroke="#6bd9ff" stroke-width="7" stroke-linecap="round" opacity=".3"/>
+
+  <!-- WaveGuard loop marks -->
+  <g fill="none" stroke="#8eeaff" stroke-width="9" stroke-linecap="round" opacity=".82">
+    <g transform="translate(292 414) rotate(-12) scale(.8)">
+      <ellipse rx="42" ry="17"/>
+      <ellipse rx="42" ry="17" transform="rotate(60)"/>
+      <ellipse rx="42" ry="17" transform="rotate(120)"/>
+      <circle r="9" fill="#8eeaff" stroke="none"/>
+    </g>
+    <g transform="translate(908 414) rotate(12) scale(.8)">
+      <ellipse rx="42" ry="17"/>
+      <ellipse rx="42" ry="17" transform="rotate(60)"/>
+      <ellipse rx="42" ry="17" transform="rotate(120)"/>
+      <circle r="9" fill="#8eeaff" stroke="none"/>
+    </g>
+    <g transform="translate(418 276) rotate(-22) scale(.55, .38)">
+      <ellipse rx="42" ry="17"/>
+      <ellipse rx="42" ry="17" transform="rotate(60)"/>
+      <ellipse rx="42" ry="17" transform="rotate(120)"/>
+      <circle r="9" fill="#8eeaff" stroke="none"/>
+    </g>
+    <g transform="translate(782 276) rotate(22) scale(.55, .38)">
+      <ellipse rx="42" ry="17"/>
+      <ellipse rx="42" ry="17" transform="rotate(60)"/>
+      <ellipse rx="42" ry="17" transform="rotate(120)"/>
+      <circle r="9" fill="#8eeaff" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- Coral alarm module -->
+  <g transform="rotate(-2 600 500)">
+    <rect x="440" y="414" width="320" height="218" rx="66" fill="url(#moduleSide)" opacity=".96"/>
+    <rect x="440" y="396" width="320" height="218" rx="66" fill="url(#moduleBody)"/>
+    <path d="M486 410 C542 390 664 390 720 410" fill="none" stroke="#ffd0b8" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+
+    <!-- LED bars -->
+    <rect x="473" y="458" width="28" height="88" rx="14" fill="url(#led)" filter="url(#ledGlow)"/>
+    <rect x="699" y="458" width="28" height="88" rx="14" fill="url(#led)" filter="url(#ledGlow)"/>
+    <rect x="480" y="466" width="7" height="70" rx="4" fill="#fffde0" opacity=".85"/>
+    <rect x="706" y="466" width="7" height="70" rx="4" fill="#fffde0" opacity=".85"/>
+
+    <!-- Speaker -->
+    <circle cx="600" cy="500" r="84" fill="#ffb38d" opacity=".38"/>
+    <circle cx="600" cy="500" r="76" fill="#7c220f"/>
+    <circle cx="600" cy="500" r="71" fill="url(#speaker)"/>
+    <g clip-path="url(#grilleClip)">
+      <rect x="522" y="422" width="156" height="156" fill="url(#grilleDots)" opacity=".92"/>
+    </g>
+    <circle cx="600" cy="500" r="65" fill="none" stroke="#547dae" stroke-width="3" opacity=".6"/>
+    <circle cx="600" cy="500" r="46" fill="none" stroke="#214f86" stroke-width="3" opacity=".55"/>
+    <circle cx="600" cy="500" r="25" fill="url(#speaker)"/>
+    <path d="M570 466 A48 48 0 0 1 620 452" fill="none" stroke="#91b9e4" stroke-width="4" stroke-linecap="round" opacity=".34"/>
+  </g>
+
+  <!-- Water beads and highlights -->
+  <g fill="#dff9ff">
+    <circle cx="348" cy="530" r="8" opacity=".65"/>
+    <circle cx="390" cy="562" r="4" opacity=".5"/>
+    <circle cx="818" cy="544" r="7" opacity=".62"/>
+    <circle cx="862" cy="520" r="4" opacity=".48"/>
+    <circle cx="770" cy="584" r="5" opacity=".42"/>
+    <circle cx="518" cy="376" r="4" opacity=".55"/>
+    <circle cx="680" cy="350" r="6" opacity=".4"/>
+    <circle cx="316" cy="367" r="5" opacity=".4"/>
+    <circle cx="938" cy="354" r="5" opacity=".35"/>
+  </g>
+  <g fill="none" stroke="#e8fbff" stroke-width="5" stroke-linecap="round" opacity=".72">
+    <path d="M486 432 C500 426 512 426 524 430"/>
+    <path d="M722 574 C736 579 750 579 764 574"/>
+    <path d="M358 482 C367 490 374 499 380 510"/>
+  </g>
+</svg>

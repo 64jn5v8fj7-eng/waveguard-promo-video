@@ -1,0 +1,121 @@
+<template>
+  <style>
+    #root {
+      --pool: var(--wg-pool, #08a8ec);
+      --ink: var(--wg-ink, #052f64);
+      --white: var(--wg-white, #ffffff);
+      --coral: var(--wg-coral, #ff5634);
+      --yellow: var(--wg-yellow, #ffdf2f);
+      --display: var(--wg-display, "Outfit");
+      --body: var(--wg-body, "Nunito");
+      position: absolute; inset: 0; overflow: hidden; background: #0babf0;
+      font-family: var(--display), Arial, sans-serif;
+    }
+    .alarm-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 77% 15%, #fff6a6 0 5%, rgba(255,244,155,.44) 18%, transparent 35%),
+        radial-gradient(circle at 20% 24%, rgba(255,255,255,.36), transparent 36%),
+        linear-gradient(180deg, #8be8ff 0%, #2bc6fd 48%, #0696e8 76%, #0574d1 100%);
+    }
+    .alarm-sun { position: absolute; width: 330px; height: 330px; left: 790px; top: -120px; border-radius: 50%; background: radial-gradient(circle, rgba(255,252,218,.86), rgba(255,235,94,.18) 48%, transparent 70%); }
+    .alarm-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .alarm-title { position: absolute; left: 108px; top: 100px; z-index: 12; color: var(--ink); font-weight: 900; letter-spacing: -3px; text-shadow: 0 3px 0 rgba(255,255,255,.4); }
+    #alarm-line1 { display: block; font-size: 91px; line-height: .98; white-space: nowrap; clip-path: inset(0 100% 0 0); }
+    #alarm-line2 { display: block; font-size: 146px; line-height: .94; white-space: nowrap; margin-top: 2px; color: var(--ink); }
+    #alarm-line2 .accent { color: inherit; }
+    .alarm-product {
+      position: absolute; left: 105px; top: 422px; width: 870px; height: 580px; z-index: 5;
+      transform-origin: 50% 58%; filter: drop-shadow(0 36px 28px rgba(4,53,119,.36));
+    }
+    .alarm-product img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .alarm-ring {
+      position: absolute; left: 50%; top: 62.5%; width: 220px; height: 220px; margin: -110px 0 0 -110px;
+      border: 13px solid var(--yellow); border-radius: 50%; opacity: 0; z-index: 8;
+      box-shadow: 0 0 0 3px rgba(255,255,255,.38), inset 0 0 0 3px rgba(255,255,255,.34);
+    }
+    .alarm-ring.r2 { border-color: #fff2a4; width: 184px; height: 184px; margin: -92px 0 0 -92px; }
+    .alarm-ring.r3 { border-color: rgba(255,255,255,.9); width: 154px; height: 154px; margin: -77px 0 0 -77px; }
+    .alarm-sensor {
+      position: absolute; left: 50%; top: 62.5%; width: 250px; height: 250px; margin: -125px 0 0 -125px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(255,250,190,.95) 0 10%, rgba(255,223,47,.62) 24%, rgba(255,223,47,.1) 54%, transparent 70%);
+      opacity: 0; z-index: 7;
+    }
+    .alarm-drop {
+      position: absolute; left: 523px; top: 392px; width: 42px; height: 60px; z-index: 15; opacity: 0;
+      background: linear-gradient(160deg, #ffffff 0 24%, #b9f4ff 44%, #2fbcf4 100%);
+      border-radius: 52% 48% 54% 46% / 64% 66% 34% 36%;
+      box-shadow: inset -6px -8px 10px rgba(4,96,177,.32), 0 4px 14px rgba(6,75,151,.28);
+    }
+    .alarm-tag {
+      position: absolute; left: 108px; top: 365px; z-index: 14; opacity: 0;
+      color: var(--ink); font: 900 42px/1 var(--body), Arial, sans-serif; letter-spacing: .2px;
+    }
+    .alarm-tag span { background: var(--yellow); padding: 10px 16px 11px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .alarm-flash {
+      position: absolute; inset: 0; z-index: 50; background: radial-gradient(circle, #fff4a6 0 40%, #ffdf2f 76%, #ffbd1f 100%); opacity: 0;
+    }
+    .alarm-sunwash {
+      position: absolute; inset: -100px; z-index: 48; opacity: 0;
+      background: radial-gradient(circle at 26% 14%, #ffffff 0 8%, rgba(255,255,255,.94) 24%, rgba(214,249,255,.6) 46%, transparent 72%);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-alarm" data-width="1080" data-height="1080">
+    <div class="alarm-bg"></div>
+    <div class="alarm-sun"></div>
+    <svg class="alarm-wave" viewBox="0 0 1080 1080" aria-hidden="true">
+      <g id="alarm-wave-a">
+        <path d="M-180 884 C80 790 272 938 496 860 C724 780 892 892 1250 796 L1250 1120 L-180 1120 Z" fill="#0567cf" opacity=".62"/>
+        <path d="M-120 950 C132 884 340 992 570 914 C796 838 955 952 1240 878 L1240 1120 L-120 1120 Z" fill="#f1fdff" opacity=".2"/>
+      </g>
+      <g id="alarm-wave-b">
+        <path d="M-220 1024 C78 934 284 1042 512 974 C754 902 934 1000 1280 930 L1280 1140 L-220 1140 Z" fill="#0352ad" opacity=".64"/>
+      </g>
+    </svg>
+
+    <div class="alarm-title" id="alarm-title">
+      <span id="alarm-line1">Water-triggered</span>
+      <span id="alarm-line2">alarm<span class="accent">.</span></span>
+    </div>
+
+    <div class="alarm-tag" id="alarm-tag"><span>WATER DETECTED</span></div>
+
+    <div class="alarm-product" id="alarm-product">
+      <img src="assets/product.svg" alt="WaveGuard alarm module responding to water on the band" />
+      <div class="alarm-sensor" id="alarm-sensor"></div>
+      <div class="alarm-ring" id="alarm-ring-1"></div>
+      <div class="alarm-ring r2" id="alarm-ring-2"></div>
+      <div class="alarm-ring r3" id="alarm-ring-3"></div>
+    </div>
+
+    <div class="alarm-drop" id="alarm-drop"></div>
+    <div class="alarm-flash" id="alarm-flash"></div>
+    <div class="alarm-sunwash" id="alarm-sunwash"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#alarm-flash", { opacity: 1 }, { opacity: 0, duration: 0.46, ease: "power2.out" }, 0);
+    tl.fromTo("#alarm-product", { scale: 1.08, rotation: -3, y: 18 }, { scale: 1, rotation: 0, y: 0, duration: 0.9, ease: "power4.out" }, 0.08);
+    tl.fromTo("#alarm-line1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power4.out" }, 0.25);
+    tl.fromTo("#alarm-line2", { scale: 0.84, opacity: 0, transformOrigin: "0% 70%" }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.35)" }, 0.58);
+    tl.fromTo("#alarm-wave-a", { x: -54 }, { x: 54, duration: 5.6, ease: "none" }, 0);
+    tl.fromTo("#alarm-wave-b", { x: 55 }, { x: -55, duration: 5.6, ease: "none" }, 0);
+    tl.fromTo("#alarm-drop", { y: 0, opacity: 0, scale: 0.7 }, { y: 354, opacity: 1, scale: 1, duration: 0.48, ease: "power2.in" }, 0.78);
+    tl.to("#alarm-drop", { y: 402, opacity: 0, scale: 0.35, duration: 0.18, ease: "power2.in" }, 1.24);
+    tl.fromTo("#alarm-sensor", { scale: 0.3, opacity: 0.95 }, { scale: 1.65, opacity: 0, duration: 0.7, ease: "power2.out" }, 1.24);
+    tl.fromTo("#alarm-sensor", { scale: 0.25, opacity: 0.92 }, { scale: 1.45, opacity: 0, duration: 0.58, ease: "power2.out" }, 3.2);
+    tl.fromTo(".alarm-ring", { scale: 0.36, opacity: 0.95 }, { scale: 3.85, opacity: 0, duration: 1.15, ease: "power2.out", stagger: 0.17 }, 1.27);
+    tl.fromTo(".alarm-ring", { scale: 0.36, opacity: 0.86 }, { scale: 3.7, opacity: 0, duration: 1.08, ease: "power2.out", stagger: 0.16 }, 3.24);
+    tl.fromTo("#alarm-tag", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.24, ease: "power4.out" }, 1.38);
+    tl.fromTo("#alarm-tag", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.2, ease: "power4.out" }, 3.38);
+    tl.to("#alarm-tag", { opacity: 0, y: -8, duration: 0.2, ease: "power2.in" }, 2.85);
+    tl.to("#alarm-tag", { opacity: 0, y: -8, duration: 0.2, ease: "power2.in" }, 5.12);
+    tl.to("#alarm-product", { rotation: 2.4, y: -10, scale: 1.02, duration: 4.05, ease: "sine.inOut" }, 1.0);
+    tl.to("#alarm-title", { opacity: 0, x: -30, filter: "blur(9px)", duration: 0.3, ease: "power3.in" }, 5.12);
+    tl.fromTo("#alarm-sunwash", { opacity: 0.94, scale: 0.7 }, { opacity: 0, scale: 1.25, duration: 0.45, ease: "power2.out" }, 0.04);
+    tl.to("#alarm-sunwash", { opacity: 1, duration: 0.28, ease: "power2.in" }, 5.2);
+    window.__timelines["scene-alarm"] = tl;
+  </script>
+</template>

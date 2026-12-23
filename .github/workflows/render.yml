@@ -1,0 +1,65 @@
+name: Render WaveGuard promo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+
+      - name: Confirm FFmpeg
+        run: ffmpeg -version && ffprobe -version
+
+      - name: Install the pinned HyperFrames CLI and browser
+        run: |
+          npm install --no-audit --no-fund
+          npx hyperframes browser ensure
+
+      - name: Check the composition
+        continue-on-error: true
+        run: npx hyperframes check --json > check-report.json
+
+      - name: Render the 30 second MP4
+        run: npx hyperframes render --quality delivery --workers 2 --output renders/waveguard-promo.mp4
+
+      - name: Verify the file
+        run: |
+          test -s renders/waveguard-promo.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,codec_name -of json renders/waveguard-promo.mp4 | tee render-info.json
+
+      - name: Upload the MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: WaveGuard-Promo-MP4
+          path: |
+            renders/waveguard-promo.mp4
+            render-info.json
+          if-no-files-found: error
+
+      - name: Publish a downloadable release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: waveguard-promo-v1
+          overwrite_files: true
+          make_latest: true
+          name: WaveGuard Promo — 30 second MP4
+          body: |
+            WaveGuard "Small Band. Big Peace of Mind." promo.
+
+            1080 × 1080, 30 fps, 30 seconds, H.264 MP4 with the music and alert sound.
+            Download the MP4 below to save it to Photos.
+          files: renders/waveguard-promo.mp4

@@ -1,0 +1,166 @@
+<template>
+  <style>
+    #root {
+      --pool: var(--wg-pool, #08a8ec);
+      --ink: var(--wg-ink, #052f64);
+      --white: var(--wg-white, #ffffff);
+      --yellow: var(--wg-yellow, #ffdf2f);
+      --display: var(--wg-display, "Outfit");
+      --body: var(--wg-body, "Nunito");
+      position: absolute; inset: 0; overflow: hidden; background: #0dabed;
+      font-family: var(--display), Arial, sans-serif;
+    }
+    .final-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 80% 10%, #fff9cc 0 5%, rgba(255,246,160,.6) 18%, transparent 36%),
+        radial-gradient(circle at 18% 12%, rgba(255,255,255,.58) 0 4%, transparent 28%),
+        linear-gradient(180deg, #8ce8ff 0%, #2ac8fa 38%, #079ae9 68%, #0579d9 100%);
+    }
+    .final-wave { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+    .final-flood { position: absolute; inset: -60px; z-index: 70; background: radial-gradient(circle at 50% 68%, #dffbff 0 20%, #60d9ff 55%, #12aeee 100%); opacity: 0; }
+    .final-title { position: absolute; left: 108px; top: 93px; z-index: 12; color: var(--ink); font-weight: 900; letter-spacing: -3px; text-shadow: 0 3px 0 rgba(255,255,255,.42); }
+    #final-line1 { display: block; font-size: 101px; line-height: .95; white-space: nowrap; }
+    #final-line2 { display: block; font-size: 89px; line-height: .98; white-space: nowrap; margin-top: 3px; }
+    .final-subline { position: absolute; left: 112px; top: 341px; z-index: 13; color: var(--ink); font: 900 48px/1.1 var(--body), Arial, sans-serif; letter-spacing: -.4px; opacity: 0; }
+    .final-subline span { background: var(--white); padding: 7px 14px 9px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .final-product {
+      position: absolute; left: 84px; top: 410px; width: 912px; height: 608px; z-index: 5;
+      transform-origin: 50% 58%; filter: drop-shadow(0 42px 28px rgba(4,53,111,.33));
+    }
+    .final-product img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .endcard {
+      position: absolute; inset: 0; z-index: 80; overflow: hidden;
+      clip-path: circle(0px at 50% 66%);
+      font-family: var(--display), Arial, sans-serif;
+    }
+    .endcard-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 84% 14%, #e8fbff 0 4%, rgba(119,227,255,.45) 18%, transparent 34%),
+        radial-gradient(circle at 18% 22%, rgba(255,255,255,.18) 0 4%, transparent 28%),
+        linear-gradient(180deg, #079ee9 0%, #067dda 42%, #0559bd 100%);
+    }
+    .endcard-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .endcard-sun { position: absolute; right: 58px; top: 72px; width: 178px; height: 178px; opacity: .92; }
+    .end-brand {
+      position: absolute; left: 0; top: 191px; width: 1080px; z-index: 5;
+      display: flex; align-items: center; justify-content: center; gap: 24px;
+    }
+    .end-mark { width: 162px; height: 116px; opacity: 0; transform-origin: 50% 60%; filter: drop-shadow(0 8px 0 rgba(2,55,124,.3)); }
+    .end-wordmark { display: block; color: var(--white); font-size: 124px; line-height: 1; font-weight: 900; letter-spacing: -4px; opacity: 0; white-space: nowrap; text-shadow: 0 7px 0 rgba(2,50,116,.34); }
+    .end-tm { font-size: 27px; font-weight: 800; letter-spacing: 0; vertical-align: top; margin-left: 3px; position: relative; top: 3px; }
+    .end-tagline { position: absolute; left: 0; top: 349px; width: 1080px; text-align: center; z-index: 5; color: var(--white); font-weight: 900; letter-spacing: -2px; }
+    .end-tagline span { display: block; opacity: 0; }
+    #end-tag1 { font-size: 64px; line-height: 1; }
+    #end-tag2 { font-size: 70px; line-height: 1.04; margin-top: 5px; }
+    .end-cta {
+      position: absolute; left: 199px; top: 563px; width: 682px; height: 138px; z-index: 7;
+      display: flex; align-items: center; justify-content: center; gap: 18px;
+      color: var(--ink); background: var(--yellow);
+      font-size: 70px; font-weight: 900; letter-spacing: -1.5px;
+      clip-path: polygon(0 11%, 3% 4%, 28% 0, 71% 2%, 98% 0, 100% 12%, 98% 87%, 94% 96%, 64% 100%, 22% 98%, 2% 100%, 0 88%);
+      opacity: 0; transform-origin: 50% 50%;
+      filter: drop-shadow(0 13px 0 #bf8e09) drop-shadow(0 26px 25px rgba(1,42,104,.32));
+    }
+    .end-cta svg { width: 63px; height: 63px; flex: 0 0 63px; }
+    .end-cta .arrow { width: 46px; height: 46px; flex-basis: 46px; margin-left: 2px; }
+    .end-dive { position: absolute; left: 0; top: 753px; width: 1080px; z-index: 6; text-align: center; color: var(--white); font: 900 40px/1 var(--body), Arial, sans-serif; opacity: 0; text-shadow: 0 4px 0 rgba(2,51,117,.34); }
+  </style>
+
+  <div id="root" data-composition-id="scene-finale" data-width="1080" data-height="1080">
+    <div class="final-bg"></div>
+    <svg class="final-wave" viewBox="0 0 1080 1080" aria-hidden="true">
+      <g id="final-wave-a">
+        <path d="M-180 884 C80 800 296 918 524 850 C754 782 922 892 1260 808 L1260 1120 L-180 1120 Z" fill="#046fd2" opacity=".52"/>
+        <path d="M-130 956 C128 890 350 990 582 924 C812 858 980 958 1240 894 L1240 1120 L-130 1120 Z" fill="#f1fdff" opacity=".24"/>
+      </g>
+      <g id="final-wave-b">
+        <path d="M-210 1030 C90 950 308 1048 536 986 C774 922 950 1012 1280 952 L1280 1140 L-210 1140 Z" fill="#034fae" opacity=".56"/>
+      </g>
+    </svg>
+
+    <div class="final-title" id="final-title">
+      <span id="final-line1">Keep your family</span>
+      <span id="final-line2">safe around water!</span>
+    </div>
+    <div class="final-subline" id="final-subline"><span>Dive. Play. Stay Safe.</span></div>
+
+    <div class="final-product" id="final-product">
+      <img src="assets/product.svg" alt="WaveGuard band in the sun by the pool" />
+    </div>
+
+    <div class="endcard" id="endcard">
+      <div class="endcard-bg"></div>
+      <svg class="endcard-wave" viewBox="0 0 1080 1080" aria-hidden="true">
+        <g id="end-wave-a">
+          <path d="M-160 906 C92 820 314 936 542 868 C770 800 934 910 1240 826 L1240 1120 L-160 1120 Z" fill="#034bae" opacity=".55"/>
+          <path d="M-120 978 C134 916 356 1006 586 944 C816 882 978 974 1230 920 L1230 1120 L-120 1120 Z" fill="#f1fdff" opacity=".18"/>
+        </g>
+        <g id="end-wave-b">
+          <path d="M-190 1048 C96 976 322 1060 550 1004 C784 946 956 1026 1270 978 L1270 1140 L-190 1140 Z" fill="#02398e" opacity=".6"/>
+        </g>
+      </svg>
+      <svg class="endcard-sun" id="end-sun" viewBox="0 0 220 220" aria-hidden="true">
+        <g fill="none" stroke="#ffdf2f" stroke-width="9" stroke-linecap="round">
+          <path d="M110 56 C136 56 158 74 160 100 C162 128 141 150 114 152 C88 154 68 136 66 111 C64 90 78 73 97 69"/>
+          <path d="M110 80 C123 80 135 90 135 104 C135 120 123 130 109 130 C96 130 86 121 86 108 C86 99 91 91 99 88"/>
+          <path d="M110 28 L110 6 M157 39 L171 21 M183 72 L204 59 M192 117 L214 122 M174 159 L190 178 M133 181 L138 204 M82 181 L64 198 M39 157 L18 167 M28 110 L6 110 M38 62 L20 45 M71 34 L64 12"/>
+        </g>
+      </svg>
+
+      <div class="end-brand" id="end-brand">
+        <svg class="end-mark" id="end-mark" viewBox="0 0 230 150" aria-hidden="true">
+          <path d="M12 94 C40 38 86 20 128 40 C104 42 86 56 75 80 C105 52 148 48 194 80 C166 78 146 88 134 109 C115 137 78 143 44 124 C76 126 105 110 123 84 C91 110 47 107 12 94 Z" fill="#ffffff"/>
+          <path d="M128 104 C147 88 169 87 195 104 C169 104 151 113 137 132 C139 119 136 111 128 104 Z" fill="#86eaff"/>
+        </svg>
+        <span class="end-wordmark" id="end-wordmark">WaveGuard<span class="end-tm">™</span></span>
+      </div>
+
+      <div class="end-tagline">
+        <span id="end-tag1">Small Band.</span>
+        <span id="end-tag2">Big Peace of Mind.</span>
+      </div>
+
+      <div class="end-cta" id="end-cta">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M8 12 H20 L27 53 H62 L70 26 H24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="65" r="5" fill="currentColor"/>
+          <circle cx="57" cy="65" r="5" fill="currentColor"/>
+        </svg>
+        <span>Shop Now</span>
+        <svg class="arrow" viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M10 30 H47 M34 16 L48 30 L34 44" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="end-dive" id="end-dive">Dive. Play. Stay Safe.</div>
+    </div>
+
+    <div class="final-flood" id="final-flood"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#final-flood", { opacity: 0.98 }, { opacity: 0, duration: 0.64, ease: "power2.out" }, 0);
+    tl.fromTo("#final-wave-a", { x: -50 }, { x: 50, duration: 7.6, ease: "none" }, 0);
+    tl.fromTo("#final-wave-b", { x: 50 }, { x: -50, duration: 7.6, ease: "none" }, 0);
+    tl.fromTo("#final-product", { y: 44, rotation: -5, scale: 1.04 }, { y: 0, rotation: 0, scale: 1, duration: 1.02, ease: "power4.out" }, 0.16);
+    tl.fromTo("#final-line1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power4.out" }, 0.52);
+    tl.fromTo("#final-line2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power4.out" }, 0.74);
+    tl.fromTo("#final-subline", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.26, ease: "power4.out" }, 1.48);
+    tl.to("#final-product", { y: -8, rotation: 1.2, duration: 2.05, ease: "sine.inOut" }, 1.22);
+    tl.to("#final-title", { opacity: 0, y: -26, filter: "blur(9px)", duration: 0.28, ease: "power3.in" }, 3.42);
+    tl.to("#final-subline", { opacity: 0, y: -14, duration: 0.22, ease: "power3.in" }, 3.46);
+    tl.to("#final-product", { y: 44, scale: 0.94, duration: 0.38, ease: "power2.in" }, 3.38);
+    tl.fromTo("#endcard", { clipPath: "circle(0px at 50% 66%)" }, { clipPath: "circle(960px at 50% 62%)", duration: 0.56, ease: "power2.inOut" }, 3.5);
+    tl.fromTo("#end-mark", { opacity: 0, scale: 0.58, y: 26, rotation: -8 }, { opacity: 1, scale: 1, y: 0, rotation: 0, duration: 0.35, ease: "back.out(1.5)" }, 3.9);
+    tl.fromTo("#end-wordmark", { clipPath: "inset(0 100% 0 0)", x: -16 }, { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.36, ease: "power4.out" }, 4.12);
+    tl.fromTo("#end-tag1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power4.out" }, 4.42);
+    tl.fromTo("#end-tag2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power4.out" }, 4.62);
+    tl.fromTo("#end-cta", { opacity: 0, scale: 0.8, rotation: -2.2 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.34, ease: "back.out(1.35)" }, 5.02);
+    tl.fromTo("#end-dive", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }, 5.38);
+    tl.fromTo("#end-sun", { rotation: -12, scale: 0.92 }, { rotation: 12, scale: 1, duration: 7.6, ease: "sine.inOut" }, 0);
+    window.__timelines["scene-finale"] = tl;
+  </script>
+</template>

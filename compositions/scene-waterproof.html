@@ -1,0 +1,104 @@
+<template>
+  <style>
+    #root {
+      --ink: var(--wg-ink, #052f64);
+      --white: var(--wg-white, #ffffff);
+      --yellow: var(--wg-yellow, #ffdf2f);
+      --display: var(--wg-display, "Outfit");
+      position: absolute; inset: 0; overflow: hidden; background: #064b9e;
+      font-family: var(--display), Arial, sans-serif;
+    }
+    .water-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 50% -5%, #b6f8ff 0 5%, #6ce4ff 16%, transparent 42%),
+        radial-gradient(circle at 25% 15%, rgba(126,232,255,.44) 0 4%, transparent 28%),
+        linear-gradient(180deg, #167dde 0%, #0b67c4 45%, #053f8f 78%, #032b68 100%);
+    }
+    .water-rays { position: absolute; left: 0; top: 0; width: 1080px; height: 760px; opacity: .5; }
+    .water-title { position: absolute; left: 108px; top: 97px; z-index: 12; color: var(--white); font-weight: 900; letter-spacing: -3px; text-shadow: 0 5px 0 rgba(2,40,96,.5); }
+    #water-line1 { display: block; font-size: 136px; line-height: .92; white-space: nowrap; }
+    #water-line2 { display: block; font-size: 164px; line-height: .93; white-space: nowrap; color: var(--yellow); }
+    .water-product {
+      position: absolute; left: 96px; top: 418px; width: 888px; height: 592px; z-index: 5;
+      transform-origin: 50% 58%; filter: drop-shadow(0 44px 34px rgba(0,19,57,.42));
+    }
+    .water-product img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .water-ripple {
+      position: absolute; left: 50%; top: 62.5%; width: 280px; height: 280px; margin: -140px 0 0 -140px;
+      border: 8px solid rgba(219,250,255,.8); border-radius: 50%; opacity: 0; z-index: 8;
+    }
+    .water-sweep { position: absolute; left: -400px; top: 360px; width: 1880px; height: 600px; z-index: 14; opacity: 0; }
+    .water-sweep path { fill: rgba(221,251,255,.44); stroke: rgba(255,255,255,.72); stroke-width: 8; }
+    .bubble {
+      position: absolute; border-radius: 50%; border: 4px solid rgba(224,251,255,.7);
+      background: radial-gradient(circle at 34% 28%, rgba(255,255,255,.7) 0 12%, rgba(162,238,255,.24) 30%, rgba(91,207,248,.06) 100%);
+      z-index: 6; opacity: 0;
+    }
+    .water-flashin {
+      position: absolute; inset: -120px; z-index: 48; opacity: 0;
+      background: radial-gradient(circle at 50% 68%, #ffffff 0 20%, #c8f7ff 46%, #42cdf7 75%, #0da4ed 100%);
+    }
+    .water-wipe {
+      position: absolute; left: -20%; bottom: -1160px; width: 140%; height: 1210px; z-index: 50;
+      border-radius: 50% 50% 0 0 / 11%;
+      background: linear-gradient(180deg, #b9f4ff 0%, #5adaff 22%, #0eb0ef 55%, #0699e6 100%);
+      box-shadow: 0 -16px 0 rgba(255,255,255,.35);
+    }
+    .water-wipe-inner { position: absolute; left: -10%; top: -42px; width: 120%; height: 160px; border-radius: 50%; background: rgba(255,255,255,.27); }
+  </style>
+
+  <div id="root" data-composition-id="scene-waterproof" data-width="1080" data-height="1080">
+    <div class="water-bg"></div>
+    <svg class="water-rays" id="water-rays" viewBox="0 0 1080 760" aria-hidden="true">
+      <path d="M90 0 L250 0 L410 760 L170 760 Z" fill="#c4f8ff" opacity=".16"/>
+      <path d="M390 0 L490 0 L610 760 L460 760 Z" fill="#d6fbff" opacity=".12"/>
+      <path d="M720 0 L850 0 L800 760 L580 760 Z" fill="#c4f8ff" opacity=".13"/>
+      <path d="M940 0 L1080 0 L980 760 L790 760 Z" fill="#d6fbff" opacity=".1"/>
+    </svg>
+
+    <div class="water-title" id="water-title">
+      <span id="water-line1">Waterproof</span>
+      <span id="water-line2">design.</span>
+    </div>
+
+    <div class="water-product" id="water-product">
+      <img src="assets/product.svg" alt="WaveGuard band glowing underwater" />
+      <div class="water-ripple" id="water-ripple"></div>
+    </div>
+
+    <svg class="water-sweep" id="water-sweep" viewBox="0 0 1880 600" aria-hidden="true">
+      <path d="M0 282 C270 58 540 504 802 258 C1052 26 1292 452 1548 210 C1680 84 1802 122 1880 152 L1880 600 L0 600 Z"/>
+      <path d="M0 342 C290 152 554 552 824 318 C1072 104 1312 496 1572 278 C1704 166 1816 184 1880 210" fill="none" stroke-width="6" opacity=".5"/>
+    </svg>
+
+    <div class="bubble" style="left:120px;top:560px;width:42px;height:42px"></div>
+    <div class="bubble" style="left:252px;top:700px;width:22px;height:22px"></div>
+    <div class="bubble" style="left:832px;top:610px;width:50px;height:50px"></div>
+    <div class="bubble" style="left:948px;top:470px;width:26px;height:26px"></div>
+    <div class="bubble" style="left:702px;top:752px;width:18px;height:18px"></div>
+    <div class="bubble" style="left:364px;top:470px;width:16px;height:16px"></div>
+    <div class="bubble" style="left:530px;top:764px;width:30px;height:30px"></div>
+    <div class="bubble" style="left:894px;top:742px;width:15px;height:15px"></div>
+
+    <div class="water-flashin" id="water-flashin"></div>
+    <div class="water-wipe" id="water-wipe"><div class="water-wipe-inner"></div></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#water-flashin", { opacity: 0.98 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 0);
+    tl.fromTo("#water-product", { y: -24, rotation: -7, scale: 1.03 }, { y: 18, rotation: 5, scale: 1, duration: 4.95, ease: "sine.inOut" }, 0.05);
+    tl.fromTo("#water-rays", { x: -24, opacity: 0.42 }, { x: 24, opacity: 0.58, duration: 5.4, ease: "sine.inOut" }, 0);
+    tl.fromTo("#water-title", { opacity: 0, scale: 0.9, filter: "blur(13px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.52, ease: "power4.out" }, 0.28);
+    tl.fromTo("#water-ripple", { scale: 0.45, opacity: 0.86 }, { scale: 2.75, opacity: 0, duration: 1.25, ease: "power2.out" }, 1.12);
+    tl.fromTo("#water-sweep", { x: -1380, opacity: 0.9 }, { x: 1380, opacity: 0.9, duration: 0.9, ease: "power2.inOut" }, 1.16);
+    tl.to("#water-sweep", { opacity: 0, duration: 0.28, ease: "power2.out" }, 2.08);
+    tl.fromTo(".bubble", { y: 460, opacity: 0 }, { y: -580, opacity: 0.7, duration: 4.8, ease: "none", stagger: 0.25 }, 0.22);
+    tl.to(".bubble", { opacity: 0, duration: 0.4, stagger: 0.06 }, 4.48);
+    tl.to("#water-title", { y: -24, opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power3.in" }, 5.04);
+    tl.to("#water-product", { y: -10, scale: 0.96, duration: 0.44, ease: "power2.in" }, 5.16);
+    tl.to("#water-wipe", { y: -1180, duration: 0.46, ease: "power2.in" }, 5.14);
+    window.__timelines["scene-waterproof"] = tl;
+  </script>
+</template>
