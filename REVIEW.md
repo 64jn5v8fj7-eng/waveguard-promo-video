@@ -10,9 +10,11 @@
 
 ## Checks and measurements
 
-- Not yet linted, snapshotted, or rendered in this chat: FreeMilk has no terminal, so the pinned HyperFrames CLI runs in GitHub Actions on push.
-- Audio levels were set by source RMS inspection, not by listening. Mixkit sources: music RMS about 0.19, alarm transient period 0.5 s, water splash transient near 0.2 s, jump-in transient near 0.09 s.
-- The workflow runs `check`, then renders 1080 × 1080 at 30 fps for 30 seconds with delivery quality, verifies with `ffprobe`, uploads the MP4 artifact and publishes it as a release asset.
+- GitHub Actions completed successfully in 2m 47s. `check` ran before the render; its full report is uploaded with the workflow run, but layout warnings were not hand-triaged in this chat.
+- Render completed in 1m 45s: **10.4 MB, 30.000 s, 1080 × 1080, 30 fps, H.264 video + AAC audio**. `ffprobe` verified duration, size, dimensions and codecs.
+- Release: https://github.com/64jn5v8fj7-eng/waveguard-promo/releases/tag/waveguard-promo-v1
+- No frame-by-frame visual review was run in this chat, and the final audio was not measured with `hyperframes audio`; levels were set from source RMS inspection, not by listening. Mixkit sources: music RMS about 0.19, alarm transient period 0.5 s, water splash transient near 0.2 s, jump-in transient near 0.09 s.
+- Motion blur reported 34 movers and 0 failed frames.
 
 ## Weakest shot
 
