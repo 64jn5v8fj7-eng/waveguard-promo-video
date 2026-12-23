@@ -27,3 +27,5 @@ npx hyperframes render --quality delivery --output renders/waveguard-promo.mp4
 ```
 
 Pushing to `main` also runs `.github/workflows/render.yml`, which checks, renders, uploads the MP4 artifact and publishes it as a release asset.
+
+Public film: https://github.com/64jn5v8fj7-eng/waveguard-promo-video/releases/tag/waveguard-promo-v1
